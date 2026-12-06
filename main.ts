@@ -29,6 +29,10 @@ const terminators = ENTRY.match(/[.!?]/g) ?? [];
 if (terminators.length !== 1 || !ENTRY.endsWith(".")) {
   throw new Error("entry must be exactly one sentence");
 }
+// One line: no embedded newline, so the label stays a single line.
+if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
+  throw new Error("entry must be a single line");
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(process.cwd(), "output");
 mkdirSync(outputDir, { recursive: true });
